@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury • Gold & Black Birthday</title>
+  <!-- Google Fonts: elegant serif for headings + modern sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ---------- PARTICLES LAYER (dynamic gold dust) ---------- */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .particles span {
+      position: absolute;
+      background: radial-gradient(circle, rgba(255,215,0,1) 0%, rgba(184,134,11,0.6) 80%);
+      border-radius: 50%;
+      box-shadow: 0 0 15px rgba(255,215,0,0.8);
+      animation: floatUp linear infinite;
+      will-change: transform;
+    }
+
+    /* ---------- MAIN HERO (above particles) ---------- */
+    .hero {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: radial-gradient(ellipse at 50% 30%, rgba(212,175,55,0.1) 0%, transparent 60%),
+                  linear-gradient(145deg, #0a0a0a 0%, #000 100%);
+      backdrop-filter: blur(1px);
+    }
+
+    /* gold reflective line above title */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 15%;
+      left: 10%;
+      width: 80%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4af37, #ffd700, #d4af37, transparent);
+      box-shadow: 0 0 25px gold;
+      animation: shineLine 4s ease-in-out infinite;
+      opacity: 0.5;
+    }
+
+    /* elegant badge */
+    .edition-badge {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #d4af37, #f9e076);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+      position: relative;
+      font-weight: 600;
+      text-shadow: 0 0 20px rgba(255,215,0,0.4);
+      animation: fadeIn 1.4s;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      font-weight: 900;
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(15deg, #d4af37, #ffd700, #f9e076, #b8860b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px rgba(255,215,0,0.7), 0 0 20px rgba(255,200,0,0.5);
+      animation: goldPulse 3s infinite alternate, fadeDown 1.2s;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 span {
+      font-size: 5.5rem;
+      display: inline-block;
+      filter: drop-shadow(0 0 15px gold);
+    }
+
+    .sub-title {
+      font-size: 1.5rem;
+      font-weight: 300;
+      background: linear-gradient(120deg, #fff8e7, #d4af37);
+      -webkit-background-clip: text;
+        background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.2rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: fadeUp 1.5s;
+    }
+
+    .desc {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+      font-weight: 300;
+      backdrop-filter: blur(2px);
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,215,0,0.2);
+      box-shadow: 0 0 30px rgba(255,215,0,0.1);
+      animation: fadeUp 1.7s;
+    }
+
+    /* ---------- IMAGE CARD (levitating + golden border aura) ---------- */
+    .image-wrapper {
+      position: relative;
+      margin: 2.5rem 0 2rem;
+      filter: drop-shadow(0 0 40px rgba(255,215,0,0.3));
+      animation: levitate 6s ease-in-out infinite;
+    }
+
+    .image-card {
+      width: 340px;
+      height: 340px;
+      border-radius: 30px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 0 2px rgba(255,215,0,0.2), 0 0 0 6px rgba(0,0,0,0.8), 0 30px 50px rgba(0,0,0,0.8), 0 0 40px #d4af37;
+      transition: box-shadow 0.4s, transform 0.4s;
+    }
+
+    .image-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 30px;
+      padding: 4px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,215,0,0.8), transparent 70%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s;
+    }
+
+    .image-card:hover {
+      box-shadow: 0 0 0 3px rgba(255,215,0,0.6), 0 0 0 10px rgba(0,0,0,0.9), 0 40px 70px rgba(0,0,0,1), 0 0 80px #ffd700;
+      transform: scale(1.02);
+    }
+
+    .image-card:hover::after {
+      opacity: 1;
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 1s ease;
+    }
+
+    .image-card:hover img {
+      transform: scale(1.1);
+    }
+
+    /* gold shimmer overlay (moves on hover) */
+    .image-card .shimmer {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,215,0,0.25), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.7s;
+    }
+
+    .image-card:hover .shimmer {
+      left: 200%;
+    }
+
+    /* ---------- GOLD BUTTON (3D + ripple) ---------- */
+    .btn-container {
+      position: relative;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      padding: 1.2rem 3.5rem;
+      border: none;
+      background: linear-gradient(145deg, #b8860b, #d4af37, #ffd700);
+      color: #000;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 15px 25px -8px rgba(255,215,0,0.4), 0 0 0 2px rgba(255,215,0,0.2), 0 0 30px 0 gold;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+      z-index: 0;
+    }
+
+    .btn:hover::before {
+      width: 400px;
+      height: 400px;
+    }
+
+    .btn:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 25px 35px -5px gold, 0 0 60px 5px #ffd700;
+    }
+
+    .btn span {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* golden floating year */
+    .gold-year {
+      position: absolute;
+      bottom: 5%;
+      right: 5%;
+      font-size: 8rem;
+      font-weight: 900;
+      font-family: 'Playfair Display', serif;
+      color: rgba(212,175,55,0.1);
+      -webkit-text-stroke: 1px rgba(255,215,0,0.2);
+      z-index: 0;
+      pointer-events: none;
+      transform: rotate(-5deg);
+      animation: yearGlow 5s infinite alternate;
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes floatUp {
+      0% { transform: translateY(110vh) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(-10vh) scale(0.3); opacity: 0; }
+    }
+
+    @keyframes fadeDown {
+      0% { opacity: 0; transform: translateY(-70px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes goldPulse {
+      0% { text-shadow: 0 0 30px rgba(255,215,0,0.8), 0 0 15px #ffd700; }
+      100% { text-shadow: 0 0 70px rgba(255,215,0,1), 0 0 35px #b8860b; }
+    }
+
+    @keyframes levitate {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes shineLine {
+      0%,100% { opacity: 0.2; width: 70%; left: 15%; }
+      50% { opacity: 0.9; width: 85%; left: 7.5%; }
+    }
+
+    @keyframes yearGlow {
+      0% { opacity: 0.05; text-shadow: 0 0 10px gold; }
+      100% { opacity: 0.2; text-shadow: 0 0 60px gold; }
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 3.5rem; }
+      .hero h1 span { font-size: 4rem; }
+      .sub-title { font-size: 1.2rem; }
+      .image-card { width: 280px; height: 280px; }
+      .btn { padding: 1rem 2.5rem; font-size: 1rem; }
+      .gold-year { font-size: 5rem; }
+    }
+
+    @media (max-width: 450px) {
+      .hero h1 { font-size: 2.8rem; }
+      .desc { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- particle container (filled by js) -->
+  <div class="particles" id="particle-container"></div>
+
+  <!-- floating 2026 gold background numeral -->
+  <div class="gold-year">2026</div>
+
+  <section class="hero">
+    <div class="edition-badge">✨ exclusive gold edition ✨</div>
+    <h1>
+      <span>H</span>APPY <span>B</span>IRTHDAY
+    </h1>
+    <div class="sub-title">to the one who shines</div>
+    <p class="desc">Celebrate another trip around the sun with elegance, champagne & golden moments.</p>
+
+    <!-- enhanced image card with shimmer -->
+    <div class="image-wrapper">
+      <div class="image-card">
+        <!-- luxury image (unsplash gold gift / celebration) -->
+        <img src="ChatGPT Image Feb 22, 2026, 02_02_16 PM.png" 
+             alt="Luxury gold gift and ribbons">
+        <div class="shimmer"></div>
+      </div>
+    </div>
+
+    <!-- call to action button -->
+    <div class="btn-container">
+      <button class="btn"><span>Book your VIP session</span></button>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      // ===== DYNAMIC GOLD PARTICLES =====
+      const container = document.getElementById('particle-container');
+      if (!container) return;
+
+      const particleCount = 180;  // rich sparkle
+      const goldShades = [
+        '#ffd700', '#d4af37', '#f9e076', '#e5c100', '#cfb53b', '#f0e68c', '#ffdf00'
+      ];
+
+      for (let i = 0; i < particleCount; i++) {
+        const span = document.createElement('span');
+        
+        // random size between 2px and 12px
+        const size = Math.floor(Math.random() * 10) + 3; // 3-13px
+        span.style.width = size + 'px';
+        span.style.height = size + 'px';
+        
+        // random left position (0% to 100%)
+        span.style.left = Math.random() * 100 + '%';
+        
+        // random top start (0 to 100%) so they are scattered initially
+        span.style.top = Math.random() * 100 + '%';
+        
+        // random animation duration (8s to 30s)
+        const duration = (Math.random() * 22 + 8).toFixed(1);
+        span.style.animationDuration = duration + 's';
+        
+        // random delay (negative so they start at different phases)
+        const delay = (Math.random() * 30 - 30).toFixed(1);
+        span.style.animationDelay = delay + 's';
+        
+        // random opacity
+        span.style.opacity = (Math.random() * 0.5 + 0.3).toFixed(2);
+        
+        // random gold shade + slight variation
+        const color = goldShades[Math.floor(Math.random() * goldShades.length)];
+        span.style.background = `radial-gradient(circle, ${color} 30%, #b8860b 100%)`;
+        span.style.boxShadow = `0 0 ${size * 2}px ${color}`;
+        
+        // random slight blur for some
+        if (Math.random() > 0.6) {
+          span.style.filter = 'blur(1px)';
+        }
+        
+        container.appendChild(span);
+      }
+
+      // ===== tiny extra: moving gradient spotlight behind hero (no extra element) =====
+      // we already have radial gradient in hero background, but we can make it shift subtly using css?
+      // we'll add a style that animates background-position (optional)
+      const style = document.createElement('style');
+      style.innerHTML = `
+        .hero {
+          background: radial-gradient(ellipse at calc(50% + 5% * sin(4s * var(--time))) 30%, rgba(212,175,55,0.15) 0%, transparent 60%),
+                      linear-gradient(145deg, #0a0a0a 0%, #000 100%);
+          animation: bgShift 8s infinite alternate;
+        }
+        @keyframes bgShift {
+          0% { background-position: 0% 0%; }
+          100% { background-position: 5% 5%; }
+        }
+      `;
+      document.head.appendChild(style);
+
+      // fix: background gradient shift using custom property? simpler: keep it as is but add a subtle animation.
+      // we'll adjust hero bg to include a moving radial via keyframes (overwrite)
+      const heroStyle = `
+        .hero {
+          animation: heroBgGlow 7s infinite alternate ease-in-out;
+        }
+        @keyframes heroBgGlow {
+          0% { background: radial-gradient(ellipse at 30% 30%, rgba(212,175,55,0.1) 0%, transparent 60%),
+                            linear-gradient(145deg, #0a0a0a 0%, #000 100%); }
+          50% { background: radial-gradient(ellipse at 70% 50%, rgba(255,215,0,0.2) 0%, transparent 70%),
+                            linear-gradient(145deg, #0a0a0a 0%, #000 100%); }
+          100% { background: radial-gradient(ellipse at 40% 70%, rgba(212,175,55,0.15) 0%, transparent 65%),
+                            linear-gradient(145deg, #0a0a0a 0%, #000 100%); }
+        }
+      `;
+      const styleTag = document.createElement('style');
+      styleTag.innerHTML = heroStyle;
+      document.head.appendChild(styleTag);
+    })();
+  </script>
+
+  <!-- extra little decor: gold line at bottom (optional) -->
+  <div style="position:fixed; bottom:20px; left:10%; width:80%; height:1px; background:linear-gradient(90deg,transparent, gold, transparent); opacity:0.3; z-index:20; pointer-events:none;"></div>
+</body>
+</html>
